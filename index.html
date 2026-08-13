@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puerto Sopachuy - Diversión, Descanso y Naturaleza</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+  
+  :root{
+    --oro: #C9A961;
+    --verde-bosque: #1E3D32;
+    --azul-agua: #0077B6;
+    --arena: #F5F1E8;
+  }
+  
+  *{margin:0; padding:0; box-sizing:border-box;}
+  body{font-family: 'Outfit', sans-serif; background:var(--arena); scroll-behavior: smooth;}
+  
+  /* MENU */
+  header{position:fixed; width:100%; z-index:1000; padding:25px 0; transition:0.4s;}
+  header.scrolled{background:rgba(30,61,50,0.95); backdrop-filter:blur(10px);}
+  nav{max-width:1400px; margin:auto; display:flex; justify-content:space-between; align-items:center; padding:0 50px;}
+  .logo{font-family:'Cormorant Garamond'; font-size:2.2rem; color:var(--oro); font-weight:700;}
+  .menu{display:flex; gap:40px; list-style:none;}
+  .menu a{color:white; text-decoration:none; font-weight:500; letter-spacing:1.5px; font-size:0.9rem;}
+  .menu a:hover{color:var(--oro);}
+  
+  /* HERO CON FOTO DE FONDO */
+  .hero{height:100vh; position:relative; display:flex; align-items:center; justify-content:center; text-align:center;}
+  .hero img{position:absolute; width:100%; height:100%; object-fit:cover; z-index:-2;}
+  .hero::after{content:''; position:absolute; width:100%; height:100%; background:linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(30,61,50,0.7) 100%); z-index:-1;}
+  .hero-content{position:relative; color:white; padding:20px;}
+  .hero-content .sub{font-size:1.3rem; letter-spacing:8px; color:var(--oro); font-weight:700; text-shadow: 0 3px 15px rgba(0,0,0,0.9);}
+  .hero-content h1{font-family:'Cormorant Garamond'; font-size:7rem; margin:20px 0; color:white; text-shadow: 0 5px 25px rgba(0,0,0,0.9), 0 0 40px rgba(201,169,97,0.6); letter-spacing: 6px;}
+  .hero-content p{font-size:1.6rem; font-weight:400; max-width:800px; margin:auto; color:white; text-shadow: 0 3px 15px rgba(0,0,0,0.9);}
+  
+  section{padding:100px 50px; max-width:1400px; margin:auto;}
+  .titulo{text-align:center; margin-bottom:60px;}
+  .titulo .sub{color:var(--oro); letter-spacing:3px; font-size:0.9rem; font-weight:600;}
+  .titulo h2{font-family:'Cormorant Garamond'; font-size:3.5rem; color:var(--verde-bosque); margin-top:10px;}
+  
+  /* SERVICIOS SIMPLES */
+  .servicios{display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:30px;}
+  .servicio{background:white; padding:35px; border-radius:15px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.05);}
+  .servicio i{font-size:3rem; color:var(--oro); margin-bottom:15px;}
+  .servicio h3{font-family:'Cormorant Garamond'; font-size:1.8rem; color:var(--verde-bosque); margin-bottom:10px;}
+  
+  /* GALERIA CON NOMBRE ABAJO */
+  .galeria{display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:25px;}
+  .galeria-item{background:white; border-radius:15px; overflow:hidden; box-shadow:0 15px 40px rgba(0,0,0,0.1); transition:0.4s;}
+  .galeria-item:hover{transform:translateY(-10px);}
+  .galeria-item img{width:100%; height:280px; object-fit:cover;}
+  .galeria-nombre{padding:20px; text-align:center;}
+  .galeria-nombre h4{font-family:'Cormorant Garamond'; font-size:1.5rem; color:var(--verde-bosque);}
+  
+  /* UBICACION */
+  .ubicacion{text-align:center;}
+  .ubicacion p{font-size:1.2rem; margin:15px 0;}
+  .ubicacion i{color:var(--oro); font-size:1.5rem; margin-right:10px;}
+  .mapa{width:100%; height:450px; border-radius:15px; border:none; margin-top:30px;}
+  
+  /* CTA FINAL UNICO */
+  .cta{background:var(--verde-bosque); color:white; text-align:center; padding:120px 50px;}
+  .cta h2{font-family:'Cormorant Garamond'; font-size:3.5rem; color:var(--oro);}
+  .btn{margin-top:40px; padding:22px 55px; background:var(--oro); color:var(--verde-bosque); border:none; font-size:1.2rem; font-weight:700; letter-spacing:3px; text-decoration:none; display:inline-block; border-radius:50px; transition:0.4s;}
+  .btn:hover{background:white; transform:translateY(-5px);}
+  
+  @media(max-width:900px){
+    .hero-content h1{font-size:4rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- MENU -->
+<header id="header">
+  <nav>
+    <div class="logo">Puerto Sopachuy</div>
+    <ul class="menu">
+      <li><a href="#inicio">INICIO</a></li>
+      <li><a href="#servicios">SERVICIOS</a></li>
+      <li><a href="#galeria">GALERÍA</a></li>
+      <li><a href="#ubicacion">UBICACIÓN</a></li>
+      <li><a href="#contacto">CONTACTO</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- 1. INICIO CON IMAGEN DE FONDO -->
+<section class="hero" id="inicio">
+  <!-- AQUI VA TU FOTO PRINCIPAL -->
+  <img src="Principal.jpg" alt="Puerto Sopachuy">
+  
+  <div class="hero-content">
+    <p class="sub">BIENVENIDOS A</p>
+    <h1>PUERTO SOPACHUY</h1>
+    <p>"Diversión, descanso y momentos inolvidables en un solo lugar."</p>
+  </div>
+</section>
+
+<!-- 2. SERVICIOS -->
+<section id="servicios">
+  <div class="titulo">
+    <p class="sub">TODO LO QUE TENEMOS PARA TI</p>
+    <h2>Nuestros Servicios</h2>
+  </div>
+  <div class="servicios">
+    <div class="servicio"><i class="fa-solid fa-person-swimming"></i><h3>Piscinas</h3><p>Para refrescarse y divertirse en familia</p></div>
+    <div class="servicio"><i class="fa-solid fa-hot-tub-person"></i><h3>Hidromasaje</h3><p>Relájate y libera el estrés</p></div>
+    <div class="servicio"><i class="fa-solid fa-fire-burner"></i><h3>Churrasquería</h3><p>Disfruta de deliciosas comidas</p></div>
+    <div class="servicio"><i class="fa-solid fa-spa"></i><h3>Sauna</h3><p>Un lugar tranquilo para descansar</p></div>
+    <div class="servicio"><i class="fa-solid fa-champagne-glasses"></i><h3>Salón de Eventos</h3><p>Para cumpleaños y celebraciones</p></div>
+    <div class="servicio"><i class="fa-solid fa-bed"></i><h3>Hospedaje</h3><p>Habitaciones para quedarse</p></div>
+    <div class="servicio"><i class="fa-solid fa-children"></i><h3>Parque de Juegos</h3><p>Diversión para los niños</p></div>
+  </div>
+</section>
+
+<!-- 3. GALERIA CON NOMBRE -->
+<section id="galeria">
+  <div class="titulo">
+    <p class="sub">CONOCE</p>
+    <h2>Puerto Sopachuy</h2>
+  </div>
+  <div class="galeria">
+    <div class="galeria-item">
+      <img src="Piscina.jpg" alt="Piscinas">
+      <div class="galeria-nombre"><h4>Piscinas</h4></div>
+    </div>
+    <div class="galeria-item">
+      <img src="Hidormasaje.jpg" alt="Hidromasaje">
+      <div class="galeria-nombre"><h4>Hidromasaje</h4></div>
+    </div>
+    <div class="galeria-item">
+      <img src="Churrasqueria.jpg" alt="Churrasquería">
+      <div class="galeria-nombre"><h4>Churrasquería</h4></div>
+    </div>
+    <div class="galeria-item">
+      <img src="Sauna.jpg" alt="Sauna">
+      <div class="galeria-nombre"><h4>Sauna</h4></div>
+    </div>
+    <div class="galeria-item">
+      <img src="Salon.jpg" alt="Salón de eventos">
+      <div class="galeria-nombre"><h4>Salón de Eventos</h4></div>
+    </div>
+    <div class="galeria-item">
+      <img src="Hospedaje.jpg" alt="Hospedaje">
+      <div class="galeria-nombre"><h4>Hospedaje</h4></div>
+    </div>
+    <div class="galeria-item">
+      <img src="Parque.jpg" alt="Parque de juegos">
+      <div class="galeria-nombre"><h4>Parque de Juegos</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. UBICACION -->
+<section id="ubicacion">
+  <div class="titulo">
+    <p class="sub">VISÍTANOS</p>
+    <h2>¿Dónde Estamos?</h2>
+  </div>
+  <div class="ubicacion">
+    <p><i class="fa-solid fa-location-dot"></i><strong>Dirección:</strong> Pasando el barrio Juana Azurduy, Sopachuy</p>
+    <p><i class="fa-solid fa-route"></i><strong>Cómo llegar:</strong> Desde el centro, dirígete al barrio Juana Azurduy</p>
+    <iframe class="mapa" src="https://www.google.com/maps?q=-19.4982024,-64.4773851&z=16&output=embed"></iframe>
+  </div>
+</section>
+
+<!-- 5. CONTACTO SOLO AL FINAL -->
+<section class="cta" id="contacto">
+  <h2>¡Ven a conocer Puerto Sopachuy!</h2>
+  <p style="font-size:1.3rem; margin:20px 0 40px;">Disfruta, relájate y crea momentos inolvidables</p>
+  <a href="https://wa.me/59174426806?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Puerto%20Sopachuy" class="btn" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i> ESCRIBIR POR WHATSAPP
+  </a>
+  <p style="margin-top:30px; font-size:1rem;">Número: 74426806</p>
+</section>
+
+<script>
+  window.addEventListener('scroll', function(){
+    document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+  });
+</script>
+
+</body>
+</html>
